@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Kiss Day My Love ❤️ | Mahesh</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600&family=Outfit:wght@300;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="scene-container">
+        <!-- Celestial Background -->
+        <div class="sky-background">
+            <div class="moon"></div>
+            <div class="stars-container"></div>
+            <div class="clouds-container"></div>
+        </div>
+
+        <!-- Floating Island Sub-scene -->
+        <div class="floating-island">
+            <div class="island-base"></div>
+            <div class="couple-silhouette">
+                <svg viewBox="0 0 100 100" class="couple-svg">
+                    <!-- Male Silhouette leaning -->
+                    <path d="M40 90 Q45 60 42 40 Q40 30 45 20 Q50 15 55 20 Q58 25 55 35 Q50 45 52 60 L55 90"
+                        fill="black" />
+                    <!-- Female Silhouette smiling -->
+                    <path d="M60 90 Q55 65 58 45 Q60 35 55 25 Q52 20 58 18 Q65 20 62 30 Q60 40 62 60 L65 90"
+                        fill="black" />
+                    <!-- Leaning effect adjusted via CSS -->
+                </svg>
+            </div>
+            <div class="island-glow"></div>
+        </div>
+
+        <!-- Flying Particles -->
+        <div class="particles-container"></div>
+        <div class="petals-container"></div>
+
+        <!-- Cinematic Text & Button Overlay -->
+        <div class="text-overlay interactive-start">
+            <h1 class="main-text">Happy Kiss Day My Love ❤️</h1>
+            <button id="kissBtn" class="glow-button">Tap to Receive My Kiss 💋</button>
+        </div>
+
+        <!-- Kiss Animation Elements -->
+        <div id="kissAnimation" class="kiss-overlay hidden">
+            <div class="lips-wrapper">
+                <svg viewBox="0 0 100 60" class="lips-svg">
+                    <defs>
+                        <radialGradient id="lipstick-glow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" style="stop-color:#ff0033;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#990022;stop-opacity:1" />
+                        </radialGradient>
+                    </defs>
+                    <path class="upper-lip" d="M10 35 Q30 5 50 25 Q70 5 90 35 Q70 45 50 35 Q30 45 10 35"
+                        fill="url(#lipstick-glow)" />
+                    <path class="lower-lip" d="M10 35 Q50 65 90 35 Q70 55 50 55 Q30 55 10 35"
+                        fill="url(#lipstick-glow)" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Final Kiss Mark -->
+        <div id="kissMarkContainer" class="kiss-mark-container hidden">
+            <div class="kiss-mark">
+                <svg viewBox="0 0 100 100" class="mark-svg">
+                    <path
+                        d="M20 50 Q30 35 50 45 Q70 35 80 50 Q70 65 50 55 Q30 65 20 50 M25 52 Q50 70 75 52 Q60 65 40 65 Q25 60 25 52"
+                        fill="#ff0044" opacity="0.8" />
+                </svg>
+            </div>
+            <h2 class="sealed-text">Sealed with Love ❤️</h2>
+        </div>
+
+        <!-- Music Toggle (Visual only for vibe) -->
+        <div class="audio-hint">
+            <span class="music-icon">🎵</span>
+            <span class="hint-text">Experience the Love</span>
+        </div>
+    </div>
+
+    <!-- Script to spawn particles -->
+    <script src="script.js"></script>
+</body>
+
+</html>

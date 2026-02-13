@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romantic Kiss Day Reel ❤️ | Mahesh</title>
+    <link rel="stylesheet" href="reel.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="reel-container">
+        <!-- Scene 1: Opening -->
+        <div id="scene1" class="scene active">
+            <div class="petals-bg"></div>
+            <div class="overlay-glow"></div>
+            <h1 class="reel-text fade-in-zoom">For The One Who<br>Owns My Heart ❤️</h1>
+        </div>
+
+        <!-- Scene 2: Cinematic Lips -->
+        <div id="scene2" class="scene">
+            <div class="bokeh-bg"></div>
+            <div class="lips-container">
+                <div class="lips-breathing">
+                    <svg viewBox="0 0 100 60" class="cinema-lips">
+                        <defs>
+                            <radialGradient id="lips-grad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#ff0044" />
+                                <stop offset="100%" stop-color="#880022" />
+                            </radialGradient>
+                            <filter id="glossy-shine">
+                                <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur" />
+                                <feSpecularLighting in="blur" surfaceScale="5" specularConstant="1"
+                                    specularExponent="20" lighting-color="#ffffff" result="spec">
+                                    <fePointLight x="50" y="30" z="40" />
+                                </feSpecularLighting>
+                                <feComposite in="spec" in2="SourceAlpha" operator="in" result="specOut" />
+                                <feComposite in="SourceGraphic" in2="specOut" operator="arithmetic" k1="0" k2="1" k3="1"
+                                    k4="0" />
+                            </filter>
+                        </defs>
+                        <path class="upper-lip" d="M10 35 Q30 5 50 25 Q70 5 90 35 Q70 45 50 35 Q30 45 10 35"
+                            fill="url(#lips-grad)" filter="url(#glossy-shine)" />
+                        <path class="lower-lip" d="M10 35 Q50 65 90 35 Q70 55 50 55 Q30 55 10 35" fill="url(#lips-grad)"
+                            filter="url(#glossy-shine)" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flash Effect -->
+        <div id="flash" class="flash-overlay"></div>
+
+        <!-- Scene 3: Final Kiss Mark -->
+        <div id="scene3" class="scene">
+            <div class="sparkles-container"></div>
+            <div class="final-kiss-mark">
+                <svg viewBox="0 0 100 80" class="lipstick-stain">
+                    <path
+                        d="M10 40 Q30 20 50 35 Q70 20 90 40 Q70 60 50 55 Q30 60 10 40 M15 45 Q50 75 85 45 Q65 65 50 65 Q35 65 15 45"
+                        fill="#ff0044" opacity="0.8" />
+                </svg>
+            </div>
+            <h2 class="reel-text final-text">Happy Kiss Day<br>Baby 💋🔥</h2>
+        </div>
+
+        <!-- Start/Replay Button -->
+        <button id="startReel" class="reel-start-btn">Watch the Magic ✨</button>
+    </div>
+    <script src="reel.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,225 @@
+:root {
+    --deep-black: #000000;
+    --matte-red: #a1001b;
+    --gold-glow: rgba(255, 215, 0, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--deep-black);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+.main-stage {
+    width: 100vw;
+    height: 100vh;
+    max-width: 450px;
+    position: relative;
+    background: var(--deep-black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.stage {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.stage.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Intro Text */
+.hindi-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.sub-hindi {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 300;
+}
+
+.fade-in {
+    animation: fadeIn 2s forwards;
+}
+
+.delay-1 {
+    animation-delay: 1.5s;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Lips Scene */
+.spotlight {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 0, 43, 0.15) 0%, transparent 70%);
+    z-index: 1;
+}
+
+.lips-viewport {
+    width: 280px;
+    height: 180px;
+    z-index: 10;
+}
+
+.lips-physical {
+    width: 100%;
+    height: 100%;
+}
+
+.hyper-lips {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 10px rgba(161, 0, 27, 0.4));
+}
+
+.breathing {
+    animation: slowBreath 4s infinite ease-in-out;
+}
+
+@keyframes slowBreath {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+.pressing-kiss {
+    animation: pressKiss 3.5s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+@keyframes pressKiss {
+    0% {
+        transform: scale(1);
+        filter: blur(0);
+    }
+
+    10% {
+        transform: scale(1.05);
+    }
+
+    80% {
+        transform: scale(5) translateY(10px);
+        filter: blur(2px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(8) translateY(20px);
+        filter: blur(10px);
+        opacity: 0;
+    }
+}
+
+/* Result Stage */
+.lipstick-print {
+    width: 250px;
+    height: 150px;
+    margin-bottom: 40px;
+    opacity: 0;
+}
+
+.print-active {
+    animation: printAppear 1.5s forwards;
+}
+
+@keyframes printAppear {
+    from {
+        transform: scale(0.6);
+        opacity: 0;
+        filter: blur(10px);
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 0.9;
+        filter: blur(0.5px);
+    }
+}
+
+.final-texts .romantic-text {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    opacity: 0;
+}
+
+.final-texts .hindi-text.large {
+    font-size: 2.8rem;
+    opacity: 0;
+}
+
+.text-reveal {
+    animation: revealText 1.5s forwards;
+}
+
+@keyframes revealText {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button */
+.action-btn {
+    position: absolute;
+    bottom: 10%;
+    background: #a1001b;
+    border: none;
+    color: white;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(161, 0, 27, 0.4);
+    z-index: 100;
+    transition: transform 0.3s;
+}
+
+.action-btn:hover {
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none !important;
+}

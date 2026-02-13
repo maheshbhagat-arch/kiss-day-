@@ -1,0 +1,508 @@
+:root {
+    --bg-primary: #0a0a2a;
+    --sunset-pink: #ff75c3;
+    --sunset-purple: #9b51e0;
+    --sunset-gold: #ffd700;
+    --moon-light: #fff5e6;
+    --petal-color: #ff4d6d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    background: var(--bg-primary);
+    font-family: 'Outfit', sans-serif;
+    color: white;
+}
+
+/* Scene Container */
+.scene-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #1a0b2e 0%, #4b1b4a 40%, #8a3a5f 70%, #d46a7e 100%);
+}
+
+/* Sky Background */
+.sky-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.moon {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #fff9f0 0%, #ffe4b5 50%, #ffd700 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 100px 20px rgba(255, 230, 150, 0.4),
+        0 0 200px 40px rgba(255, 255, 255, 0.1);
+    animation: moon-glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes moon-glow {
+    from {
+        box-shadow: 0 0 100px 20px rgba(255, 230, 150, 0.4);
+    }
+
+    to {
+        box-shadow: 0 0 120px 30px rgba(255, 230, 150, 0.6);
+    }
+}
+
+/* Floating Island */
+.floating-island {
+    position: absolute;
+    bottom: 20%;
+    width: 600px;
+    height: 150px;
+    z-index: 10;
+    animation: float-island 6s ease-in-out infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.island-base {
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(to bottom, #2d1b4d 0%, #1a0b35 100%);
+    border-radius: 50% / 100% 100% 0 0;
+    position: relative;
+    clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.island-base::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 60px;
+    background: linear-gradient(to bottom, #1a0b35 0%, transparent 100%);
+    clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+}
+
+.island-glow {
+    position: absolute;
+    bottom: -20px;
+    width: 120%;
+    height: 100px;
+    background: radial-gradient(ellipse, rgba(155, 81, 224, 0.3) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Couple Silhouette */
+.couple-silhouette {
+    position: absolute;
+    bottom: 80px;
+    width: 250px;
+    height: 250px;
+    z-index: 11;
+    display: flex;
+    justify-content: center;
+}
+
+.couple-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
+}
+
+/* Adjusting the leaning for forehead kiss */
+.couple-svg path {
+    fill: #0d041a;
+    /* Very dark purple, almost black silhouette */
+}
+
+/* Atmospheric Vignette */
+.scene-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 50%, rgba(0, 0, 0, 0.4) 100%);
+    pointer-events: none;
+    z-index: 30;
+}
+
+/* Glowing Clouds */
+.clouds-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.cloud {
+    position: absolute;
+    background: white;
+    filter: blur(40px);
+    opacity: 0.3;
+    border-radius: 50%;
+    animation: drift linear infinite;
+}
+
+@keyframes drift {
+    from {
+        transform: translateX(-100px);
+    }
+
+    to {
+        transform: translateX(100vw);
+    }
+}
+
+/* Particles & Petals */
+.particles-container,
+.petals-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Text Overlay */
+.text-overlay {
+    position: absolute;
+    top: 65%;
+    width: 100%;
+    text-align: center;
+    z-index: 50;
+    /* Increased z-index */
+    pointer-events: none;
+    /* Container is transparent to clicks */
+}
+
+.text-overlay * {
+    pointer-events: auto;
+    /* Children like buttons are clickable */
+}
+
+.main-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.5rem;
+    color: var(--sunset-gold);
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.3);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fade-in-up 2s ease-out forwards 0.5s;
+}
+
+.glow-button {
+    font-family: 'Outfit', sans-serif;
+    padding: 18px 40px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(45deg, #ff4d6d, #ff75c3);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 77, 109, 0.4), 0 0 40px rgba(255, 77, 109, 0.2);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: pulse-glow 2s infinite, fade-in-up 2s ease-out forwards 1.2s;
+    opacity: 0;
+}
+
+.glow-button:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 77, 109, 0.6);
+}
+
+.glow-button:active {
+    transform: scale(0.95);
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255, 77, 109, 0.4);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 40px rgba(255, 77, 109, 0.8);
+    }
+}
+
+/* Kiss Animation */
+.kiss-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0);
+    transition: background 0.5s;
+}
+
+.lips-wrapper {
+    width: 300px;
+    height: 180px;
+    transform: scale(0);
+}
+
+.lips-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 30px rgba(255, 0, 68, 0.5));
+}
+
+.kiss-active .lips-wrapper {
+    animation: lip-zoom 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes lip-zoom {
+    0% {
+        transform: scale(0) rotate(-10deg);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.5) rotate(0deg);
+        opacity: 1;
+    }
+
+    80% {
+        transform: scale(3.5);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(6);
+        opacity: 0;
+    }
+}
+
+/* Kiss Mark on Screen */
+.kiss-mark-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 900;
+    text-align: center;
+    pointer-events: none;
+}
+
+.kiss-mark {
+    width: 250px;
+    height: 150px;
+    opacity: 0;
+    filter: blur(2px) contrast(1.2) drop-shadow(0 0 10px rgba(255, 0, 68, 0.3));
+}
+
+.mark-active .kiss-mark {
+    animation: mark-appear 2s forwards;
+}
+
+.sealed-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #ffd700;
+    margin-top: 20px;
+    opacity: 0;
+}
+
+.mark-active .sealed-text {
+    animation: fade-in-up 1.5s forwards 1s;
+}
+
+@keyframes mark-appear {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+        filter: blur(10px);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.9;
+        filter: blur(1px);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes float-island {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-30px);
+    }
+}
+
+/* Particle Styles */
+.petal {
+    position: absolute;
+    background: var(--petal-color);
+    border-radius: 150% 0 150% 0;
+    opacity: 0.7;
+    animation: fall-and-sway linear infinite;
+}
+
+.heart-particle {
+    position: absolute;
+    color: #ffb7c5;
+    font-size: 20px;
+    pointer-events: none;
+    animation: float-up-and-fade linear infinite;
+}
+
+@keyframes fall-and-sway {
+    0% {
+        transform: translate(0, -10vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(100px, 110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@keyframes float-up-and-fade {
+    0% {
+        transform: translateY(0) scale(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1);
+    }
+
+    100% {
+        transform: translateY(-150px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* Stars */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--duration) ease-in-out infinite;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.audio-hint {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px border rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+.audio-hint:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .main-text {
+        font-size: 2.5rem;
+    }
+
+    .sub-text {
+        font-size: 1.5rem;
+    }
+
+    .moon {
+        width: 200px;
+        height: 200px;
+    }
+
+    .floating-island {
+        width: 350px;
+    }
+}
